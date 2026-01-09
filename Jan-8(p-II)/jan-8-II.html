@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January-8(Part-II)</title>
+    <style>
+        /*Task-31*/
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+
+@media (min-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); } 
+}
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 
+    scale 0.4s cubic-bezier(0.2, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    translate 0.4s ease;
+  scale: 1;
+  translate: 0 0;
+  cursor: pointer;
+}
+
+.card-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: scale 0.6s ease;
+}
+
+.card-content {
+  padding: 20px;
+}
+.card:hover {
+  scale: 1.03; 
+  translate: 0 -8px; 
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card:hover .card-image img {
+  scale: 1.1; 
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-image img {
+    transition: none;
+    scale: 1 !important;
+    translate: 0 0 !important;
+  }
+  .card:hover {
+    box-shadow: 0 0 0 3px #3498db; 
+  }
+}
+/*Task-32*/
+.layout-container {
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+  padding: 20px;
+}
+
+.box {
+  background-color: #3498db;
+  color: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+}
+@media (min-width: 768px) {
+  .layout-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .box {
+    background-color: #2ecc71; 
+  }
+}
+/*Task-33*/
+body { margin: 0; font-family: system-ui, sans-serif; overflow-x: hidden; }
+.toggle-checkbox { display: none; }
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #2c3e50;
+  color: white;
+  z-index: 1000;
+  padding: 20px;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.toggle-checkbox:checked ~ .layout .sidebar {
+  transform: translateX(0);
+}
+
+.hamburger {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 30px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+}
+
+.content {
+  padding: 80px 20px 20px; 
+}
+@media (min-width: 1024px) {
+  .hamburger { display: none; }
+
+  .layout {
+    display: flex; 
+  }
+
+  .sidebar {
+    position: static; 
+    transform: translateX(0); 
+    width: 250px;
+    height: 100vh;
+  }
+
+  .content {
+    flex: 1;
+    padding: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
+/*Task-34*/
+.reflow-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+  gap: 10px;
+  transition: gap 0.5s ease, padding 0.5s ease;
+}
+
+.item {
+  flex: 1 1 200px; 
+  height: 150px;
+  background: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (min-width: 1024px) {
+  .reflow-container {
+    gap: 40px;
+    padding: 50px;
+  }
+}
+/*Task-35*/
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 600px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1; 
+  background-color: #eee;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1;
+  transition: scale 0.5s cubic-bezier(0.3, 1, 0.4, 1);
+  will-change: scale; 
+}
+.gallery-item:hover img {
+  scale: 1.15; 
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img {
+    transition: none;
+  }
+  .gallery-item:hover img {
+    scale: 1;
+    outline: 4px solid #3498db; 
+  }
+}
+/*Task-36*/
+.moving-box {
+    width: 100px;
+    height: 100px;
+    background-color: #3498db;
+    animation: move 3s linear infinite;
+    animation-direction: normal; 
+}
+@media (min-width: 768px) {
+    .moving-box {
+        animation-direction: reverse;
+        background-color: #9b59b6;
+    }
+}
+@media (min-width: 1024px) {
+    .moving-box {
+        animation-direction: alternate;
+        background-color: #2ecc71;
+    }
+}
+@keyframes move {
+    from { transform: translateX(0); }
+    to { transform: translateX(200px); }
+}
+/*Task-37*/
+
+:root {
+  --text-translate-y: 10px; 
+  --text-rotate: 0deg;      
+  --text-duration: 0.8s;    
+}
+@media (min-width: 1024px) {
+  :root {
+    --text-translate-y: 50px; 
+    --text-rotate: -5deg;     
+    --text-duration: 1.5s;   
+  }
+}
+.responsive-text {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(2rem, 8vw, 5rem); 
+  text-align: center;
+  animation: responsiveEntrance var(--text-duration) ease-out forwards;
+}
+
+@keyframes responsiveEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--text-translate-y), 0) rotate(var(--text-rotate));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .responsive-text {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/*Task-38*/
+
+.hero-banner {
+  height: 60vh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('picsum.photos') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.banner-content {
+  max-width: 800px;
+}
+@media (min-width: 768px) {
+  .hero-banner { height: 80vh; }
+  .animate-text { font-size: 4rem !important; }
+}
+.animate-text {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  opacity: 0;
+  translate: 0 30px;
+  transition: opacity 1s ease-out, 
+              translate 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-subtext {
+  font-size: 1.1rem;
+  opacity: 0;
+  translate: 0 20px;
+  transition: all 1s ease-out 0.3s; 
+}
+.hero-banner.loaded .animate-text,
+.hero-banner.loaded .animate-subtext {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.banner-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 12px 30px;
+  background: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.6s;
+}
+
+.hero-banner.loaded .banner-btn { opacity: 1; }
+/*Task-39*/
+
+:root {
+  --slide-offset: 20px;  
+  --fade-speed: 0.5s;   
+}
+@media (min-width: 1024px) {
+  :root {
+    --slide-offset: 100px; 
+    --fade-speed: 1.2s;    
+  }
+}
+.content-box {
+  width: 90%;
+  max-width: 400px;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 16px;
+  margin: 100px auto;
+  animation: responsiveEntrance var(--fade-speed) ease-out forwards;
+}
+
+@keyframes responsiveEntrance {
+  0% {
+    opacity: 0;
+   
+    transform: translate3d(0, var(--slide-offset), 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-box {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/*Task-40*/
+.responsive-btn {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background-color: #3498db;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  will-change: transform, background-color; 
+}
+@media (hover: none) {
+  .responsive-btn:active {
+    background-color: #2980b9;
+    scale: 0.95; 
+  }
+}
+@media (hover: hover) {
+  .responsive-btn:hover {
+    background-color: #2ecc71;
+
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .responsive-btn {
+    transition: none;
+  }
+  .responsive-btn:hover, .responsive-btn:active {
+    transform: none;
+    outline: 3px solid black; 
+  }
+}
+/*Task-41*/
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #f0f0f0;
+  border-radius: 16px;
+  overflow: hidden;
+  view-transition-name: card-morph; 
+}
+
+.image-box { height: 200px; background: #3498db; }
+.content-box { padding: 20px; }
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 300px 1fr; 
+    height: 250px; 
+  }
+  .image-box { height: 100%; }
+}
+/*Task-42*/
+
+dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: opacity 0.4s ease, scale 0.4s cubic-bezier(0.4, 0, 0.2, 1), display 0.4s allow-discrete;
+  opacity: 0;
+  scale: 0.9;
+}
+dialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  transition: all 0.4s ease;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+.modal-content {
+  padding: 2rem;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+
+.btn-close {
+  margin-top: 1rem;
+  cursor: pointer;
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1px solid #ccc;
+}
+/*Task-43*/
+
+:root {
+  --ease-type: cubic-bezier(0, 0, 0.58, 1); 
+  --duration: 0.6s;
+}
+@media (min-width: 1024px) {
+  :root {
+    --ease-type: cubic-bezier(0.34, 1.56, 0.64, 1); 
+    --duration: 1.2s;
+  }
+}
+.moving-box {
+  width: 120px;
+  height: 120px;
+  background: #3498db;
+  border-radius: 12px;
+  margin: 50px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: slide var(--duration) var(--ease-type) infinite alternate;
+
+  will-change: transform;
+}
+
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(200px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving-box {
+    animation: none;
+    transform: translateX(100px);
+  }
+}
+/*Task-44*/
+
+.site-footer {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 60px 5% 20px;
+  font-family: system-ui, sans-serif;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr; 
+  }
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.animated-link {
+  color: #b3b3b3;
+  text-decoration: none;
+  display: inline-block;
+  translate: 0 0;
+  transition: translate 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+}
+
+.animated-link:hover {
+  color: #3498db;
+  translate: 8px 0; 
+}
+.footer-bottom {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #777;
+}
+/*Task-45*/
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-item {
+    animation: slideIn 0.5s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+}
+@media (min-width: 769px) {
+  .nav-item {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+.nav-item:nth-child(1) { animation-delay: 0.1s; }
+.nav-item:nth-child(2) { animation-delay: 0.2s; }
+.nav-item:nth-child(3) { animation-delay: 0.3s; }
+.nav-item:nth-child(4) { animation-delay: 0.4s; }
+/*Task-46*/
+.reveal-box {
+  opacity: 0;
+  transform: translateY(50px);
+  animation: reveal linear both;
+  animation-timeline: view(); 
+  animation-range: entry 25% contain 50%; 
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-box {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/*Task-47*/
+.animated-card {
+  width: 250px;
+  padding: 20px;
+  background: #2c3e50;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+.animated-card:hover {
+  transform: scale(1.1); 
+  background-color: #34495e;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(52, 152, 219, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(52, 152, 219, 0.8); }
+}
+/*Task-48*/
+.card-container {
+  container-type: inline-size;
+}
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  animation: slideFadeUp 0.6s ease-out forwards;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+@container (min-width: 400px) {
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  }
+}
+
+@keyframes slideFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/*Task-49*/
+
+.desktop-only-box {
+  width: 200px;
+  height: 200px;
+  background-color: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 50px auto;
+  border-radius: 8px;
+}
+@keyframes slideIn {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@media (min-width: 992px) {
+  .desktop-only-box {
+    animation: slideIn 1s ease-out forwards;
+  }
+}
+/*Task-50*/
+
+:root {
+  font-size: clamp(1rem, 0.5vw + 0.8rem, 1.25rem); 
+}
+
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+   animation: fade-out linear both;
+  animation-timeline: scroll();
+  animation-range: exit 0% exit 100%;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; transform: translateY(-50px); }
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+.card-wrapper {
+  container-type: inline-size; 
+}
+
+.adaptive-card {
+  background: #f4f4f4;
+  padding: 2rem;
+  border-radius: 12px;
+
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 20% contain 40%;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@container (min-width: 500px) {
+  .adaptive-card {
+    display: flex;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+  }
+  
+  @keyframes reveal {
+    from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+    <h3>Task-31</h3>
+    <main class="card-grid">
+  <article class="card">
+    <div class="card-image">
+      <img src="download.jpg" alt="Abstract Art">
+    </div>
+    <div class="card-content">
+      <h3>Design Trends 2026</h3>
+      <p>Exploring the shift toward organic glassmorphism and motion-first UI.</p>
+      <a href="#" class="card-link">Read More</a>
+    </div>
+  </article>
+  <article class="card">
+    <div class="card-image">
+      <img src="download (1).jpg" alt="Cyberpunk City">
+    </div>
+    <div class="card-content">
+      <h3>GPU Performance</h3>
+      <p>Why individual transform properties are the standard for 2026 browsers.</p>
+      <a href="#" class="card-link">Read More</a>
+    </div>
+  </article>
+  <article class="card">
+    <div class="card-image">
+      <img src="soc1.jpg" alt="Green Tech">
+    </div>
+    <div class="card-content">
+      <h3>Sustainable Web</h3>
+      <p>How reducing layout shifts and paint cycles saves device battery life.</p>
+      <a href="#" class="card-link">Read More</a>
+    </div>
+  </article>
+</main><hr>
+<h3>Task-32</h3>
+<div class="layout-container">
+  <div class="box">1</div>
+  <div class="box">2</div>
+  <div class="box">3</div>
+</div>
+<h3>Task-33</h3>
+
+<input type="checkbox" id="menu-toggle" class="toggle-checkbox">
+<label for="menu-toggle" class="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</label>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <h2>Menu</h2>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="content">
+    <h1>Main Content Area</h1>
+    <p>On desktop, the sidebar is fixed to the left. On mobile, it slides in from the left when you tap the hamburger icon.</p>
+  </main>
+</div><hr><hr>
+<h3>Task-34</h3>
+<div class="reflow-container">
+  <div class="item">1</div>
+  <div class="item">2</div>
+  <div class="item">3</div>
+  <div class="item">4</div>
+</div>
+<script>
+
+const mediaQuery = window.matchMedia('(min-width: 768px)');
+
+mediaQuery.addEventListener('change', () => {
+
+  if (document.startViewTransition) {
+    document.startViewTransition(() => {
+      console.log("Layout reflow animated via View Transitions API.");
+    });
+  }
+});
+
+</script><hr>
+<h3>Task-35</h3>
+<main class="gallery">
+  <div class="gallery-item">
+    <img src="picsum.photos" alt="Nature view">
+  </div>
+  <div class="gallery-item">
+    <img src="picsum.photos" alt="City architecture">
+  </div>
+  <div class="gallery-item">
+    <img src="picsum.photos" alt="Modern technology">
+  </div>
+  <div class="gallery-item">
+    <img src="picsum.photos" alt="Abstract textures">
+  </div>
+</main><hr>
+<h3>Task-36</h3>
+<div class="animation-container">
+    <div class="moving-box">Responsive Direction</div>
+</div><hr>
+<h3>Task-37</h3>
+<div class="text-container">
+  <h1 class="responsive-text">Responsive Motion</h1>
+</div><hr>
+<h3>Task-38</h3>
+<section class="hero-banner">
+  <div class="banner-content">
+    <h1 class="animate-text" aria-label="Welcome to the Future">
+      Welcome to the <span>Future</span>
+    </h1>
+    <p class="animate-subtext">Responsive design meets high-performance motion.</p>
+    <a href="#" class="banner-btn">Get Started</a>
+  </div>
+</section>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+  const banner = document.querySelector('.hero-banner');
+
+  setTimeout(() => {
+    banner.classList.add('loaded');
+  }, 100);
+});
+
+</script><hr>
+<h3>Task-39</h3>
+<div class="content-box">
+  <h2>Adaptive Motion</h2>
+  <p>I slide 100px on Desktop, but only 20px on Mobile.</p>
+</div>
+<hr>
+<h3>Task-40</h3>
+<div class="button-container">
+  <button class="responsive-btn">Explore 2026</button>
+</div><hr>
+<h3>Task-41</h3>
+<div class="card" id="mainCard">
+  <div class="image-box">Image</div>
+  <div class="content-box">
+    <h2>Flexible Height 2026</h2>
+    <p>On mobile, this card is tall. On desktop, it becomes shorter and wider.</p>
+  </div>
+</div>
+<script>
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+
+const updateLayout = () => {
+  if (!document.startViewTransition) {
+    return;
+  }
+  document.startViewTransition(() => {
+    console.log("Height transition executed.");
+  });
+};
+mediaQuery.addEventListener('change', updateLayout);
+
+</script><hr>
+<h3>Task-42</h3>
+
+<button id="openModal">Open Modal</button>
+
+<dialog id="favDialog">
+  <div class="modal-content">
+    <h2>2026 Native Modal</h2>
+    <p>This modal uses native HTML5 features and GPU-accelerated CSS transitions.</p>
+    <button id="closeModal" class="btn-close">Close</button>
+  </div>
+</dialog>
+<script>
+    const dialog = document.getElementById('favDialog');
+const openBtn = document.getElementById('openModal');
+const closeBtn = document.getElementById('closeModal');
+
+openBtn.addEventListener('click', () => {
+  dialog.showModal();
+});
+
+
+closeBtn.addEventListener('click', () => {
+  dialog.close();
+});
+
+
+dialog.addEventListener('click', (e) => {
+  if (e.target === dialog) dialog.close();
+});
+
+</script><hr>
+<h3>Task-43</h3>
+<div class="animation-container">
+  <div class="moving-box">Timing Shift</div>
+</div><hr>
+<h3>Task-44</h3>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-column">
+      <h3>Brand 2026</h3>
+      <p>Building the future of high-performance web experiences.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#" class="animated-link">Services</a></li>
+        <li><a href="#" class="animated-link">Portfolio</a></li>
+        <li><a href="#" class="animated-link">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Connect</h4>
+      <ul class="footer-links">
+        <li><a href="#" class="animated-link">LinkedIn</a></li>
+        <li><a href="#" class="animated-link">X / Twitter</a></li>
+        <li><a href="#" class="animated-link">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="currentYear"></span> Brand Name. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+    const yearSpan = document.getElementById('currentYear');
+    yearSpan.textContent = new Date().getFullYear();
+
+    const links = document.querySelectorAll('.animated-link');
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            console.log(`Navigating to: ${e.target.textContent} in 2026`);
+        });
+    });
+});
+
+</script><hr>
+<h3>Task-45</h3>
+<nav class="navbar">
+  <ul class="nav-links">
+    <li class="nav-item">Home</li>
+    <li class="nav-item">About</li>
+    <li class="nav-item">Services</li>
+    <li class="nav-item">Contact</li>
+  </ul>
+</nav><hr>
+<h3>Task-46</h3>
+<section class="reveal-section">
+  <div class="reveal-box">Item 1</div>
+  <div class="reveal-box">Item 2</div>
+  <div class="reveal-box">Item 3</div>
+</section>
+<hr>
+<h3>Task-47</h3>
+<div class="animated-card">
+  <h3>Interactive Component</h3>
+  <p>I pulse constantly and grow on hover.</p>
+</div>
+<hr>
+<h3>Task-48</h3>
+<div class="dashboard-grid">
+  <div class="card-container">
+    <article class="stat-card">
+      <div class="card-icon">📈</div>
+      <div class="card-info">
+        <h3>Total Views</h3>
+        <p class="value">24.5k</p>
+      </div>
+    </article>
+  </div>
+</div>
+<hr>
+<h3>Task-49</h3>
+<div class="desktop-only-box">
+  I only animate on larger screens.
+</div>
+<hr>
+<h3>Task-50</h3>
+<header class="hero">
+    <h1>Future-Ready Design</h1>
+    <p>Scroll down to see adaptive motion.</p>
+  </header>
+
+  <main class="dashboard-grid">
+    <div class="card-wrapper">
+      <article class="adaptive-card">
+        <div class="icon">🚀</div>
+        <div class="content">
+          <h3>Scaleable Tech</h3>
+          <p>I animate differently based on my size.</p>
+        </div>
+      </article>
+    </div>
+   </main>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January-8(Part-I)</title>
+    <style>
+/*Task-1*/
+.container {
+      width: 100%;
+      height: 100px;
+      background-color: #f0f0f0;
+      position: relative;
+      overflow: hidden; 
+      border-radius: 8px;
+    }
+    .moving-box {
+      width: 50px;
+      height: 50px;
+      background-color: #4BD4DE; 
+      position: absolute;
+      top: 25px;
+      border-radius: 4px;
+      animation: slideRight 3s ease-in-out infinite alternate;
+    }
+    @keyframes slideRight {
+      from {
+        left: 0%;
+      }
+      to {
+        left: calc(100% - 50px);
+      }
+    }
+/*Task-2*/
+.loading-container {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dots::after {
+      content: '';
+      animation: dotPulse 1.5s infinite steps(4);
+    }
+    @keyframes dotPulse {
+      0%   { content: ''; }
+      25%  { content: '.'; }
+      50%  { content: '..'; }
+      75%  { content: '...'; }
+      100% { content: ''; }
+    }
+    .text-fade {
+      animation: opacityFade 2s infinite ease-in-out;
+    }
+    @keyframes opacityFade {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+/*Task-3*/
+ .animated-div {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out; 
+    width: 300px;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin: 50px auto;
+  }
+  .fade-in-up {
+    opacity: 1;
+    transform: translateY(0);
+  }
+/*Task-4*/
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #3498db;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 8px;
+}
+@keyframes pulse {
+  0% { transform: scale(1); background-color: #3498db; }
+  50% { transform: scale(1.1); background-color: #2ecc71; }
+  100% { transform: scale(1); background-color: #3498db; }
+}
+.animate {
+  animation: pulse 0.6s ease-in-out forwards;
+}
+/*Task-5*/
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 200px;
+  perspective: 1000px; 
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card:focus .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.flip-card-front {
+  background-color: #a0ee5d;
+  color: white;
+}
+.flip-card-back {
+  background-color: #788cee;
+  color: white;
+  transform: rotateY(180deg);
+}
+/*Task-6*/
+.progress-container {
+  width: 100%;
+  background-color: #e8b3b3;
+  border-radius: 10px;
+  height: 20px;
+  overflow: hidden; 
+  margin: 20px 0;
+}
+.progress-bar {
+  width: 0%; 
+  height: 100%;
+  background-color: #7d65e8;
+  border-radius: 10px;
+}
+@keyframes fillProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.animate-fill {
+  animation: fillProgress 2s ease-in-out forwards;
+}
+/*Task-7*/
+.stage {
+  width: 100%;
+  height: 300px;
+  border-bottom: 3px solid #333;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.ball {
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at 15px 15px, #ff5e5e, #8b0000); 
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  will-change: transform;
+}
+@keyframes bounce {
+  0%, 100% { 
+    transform: translateY(-200px); 
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 1); 
+  }
+  50% { 
+    transform: translateY(0) scaleY(0.8); 
+    animation-timing-function: cubic-bezier(0, 0, 0.3, 1); 
+  }
+}
+
+.bouncing {
+  animation: bounce 1.2s infinite;
+}
+/*Task-8*/
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #f3f3f3;     
+  border-top: 6px solid #3498db;   
+  border-radius: 50%;         
+  animation: spin 1s linear infinite;
+  will-change: transform;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/*Task-9*/
+@keyframes colorChange {
+  0%   { color: #48d878; } 
+  33%  { color: #e74c3c; }
+  66%  { color: #f1c40f; } 
+  100% { color: #d334db; } 
+}
+.color-cycle {
+  font-family: sans-serif;
+  font-size: 3rem;
+  animation: colorChange 4s infinite ease-in-out;
+}
+/*Task-10*/
+.pulse-button {
+  position: relative;
+  padding: 15px 30px;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1; 
+}
+.pulse-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 8px;
+  background-color: #3498db;
+  z-index: -1; 
+  animation: pulse-effect 2s infinite;
+}
+
+@keyframes pulse-effect {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5); 
+    opacity: 0;          
+  }
+}
+.pulse-button:active::after {
+  animation: none;
+}
+/*Task-11*/
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning-box {
+  width: 150px;
+  height: 150px;
+  background-color: #ed5ece;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation: spin 4s linear infinite;
+}
+.spinning-box:hover {
+  animation-play-state: paused;
+  cursor: pointer;
+}
+/*Task-12*/
+:root {
+  --speed: 2s; 
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: #69f1cd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation: spin var(--speed) linear infinite;
+  will-change: transform; 
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+/*Task-13*/
+
+.hidden-state {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.animate-once {
+  animation: slideUpFade 1.2s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*Task-14*/
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  
+  transform: translateX(0);
+}
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(300px); }
+}
+.moving {
+  animation: slide 2s ease-in-out infinite alternate;
+  will-change: transform; 
+}
+/*Task-15*/
+:root {
+  --start-delay: 2s; 
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #9b59b6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin: 50px auto;
+  opacity: 0; 
+  animation: fadeIn 1s ease-out var(--start-delay) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+/*Task-16*/
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #2ecc71;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 12px;
+  margin: 20px auto;
+  transition: background-color 0.3s;
+}
+.run-animation {
+  animation: bounce-glow 0.6s ease-out;
+}
+
+@keyframes bounce-glow {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.2); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+/*Task-17*/
+.card {
+  width: 250px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              rotate 0.4s ease-in-out,
+              box-shadow 0.4s ease;
+  scale: 1;
+  rotate: 0deg;
+  cursor: pointer;
+}
+.card:hover {
+  scale: 1.1;         
+  rotate: 5deg;         
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+/*Task-18*/
+.typing-text {
+  font-family: 'Courier New', Courier, monospace; 
+  font-size: 2rem;
+  font-weight: bold;
+  white-space: nowrap;     
+  overflow: hidden;        
+  border-right: 3px solid #3498db; 
+  width: 25ch; 
+  animation: 
+    typing 3.5s steps(25, end), 
+    blink 0.75s step-end infinite;
+}
+@keyframes typing {
+  from { width: 0; }
+  to { width: 25ch; }
+}
+@keyframes blink {
+  from, to { border-color: transparent; }
+  50% { border-color: #3498db; }
+}
+/*Task-19*/
+.animated-gradient {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  will-change: background-position; 
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/*Task-20*/
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #e74c3c;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin: 50px auto;
+  font-family: sans-serif;
+  font-weight: bold;
+}
+@keyframes shake-animation {
+  0% { transform: translate3d(0, 0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate3d(-10px, 0, 0); }
+  20%, 40%, 60%, 80% { transform: translate3d(10px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.apply-shake {
+  animation: shake-animation 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+/*Task-21*/
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #3498db;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin: 50px auto;
+}
+.animated {
+  animation: slide-rotate 3s linear infinite;
+}
+
+@keyframes slide-rotate {
+  0% { transform: translateX(-100px) rotate(0deg); }
+  50% { transform: translateX(100px) rotate(180deg); }
+  100% { transform: translateX(-100px) rotate(360deg); }
+}
+/*Task-22*/
+.progress-track {
+  width: 100%;
+  max-width: 500px;
+  height: 20px;
+  background-color: #ecd579;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: #c780f9;
+  border-radius: 10px;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+.animate-fill {
+  animation: fillBar 3s ease-in-out forwards;
+}
+
+@keyframes fillBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/*Task-23*/
+.container {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+}
+
+.stagger-item {
+  width: 80px;
+  height: 80px;
+  background-color: #3498db;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out var(--delay) forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*Task-24*/
+.container {
+  display: flex;
+  gap: 20px;
+  padding: 50px;
+}
+
+.box {
+  width: 150px;
+  height: 100px;
+  background-color: #34495e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+@keyframes moveAndChange {
+  0% { transform: translateY(0); background-color: #34495e; }
+  100% { transform: translateY(100px); background-color: #2ecc71; }
+}
+.fill-none {
+  animation: moveAndChange 2s ease-in-out;
+
+}
+.fill-forwards {
+  animation: moveAndChange 2s ease-in-out forwards;
+}
+/*Task-25*/
+.animate-box {
+  width: 300px;
+  padding: 20px;
+  background-color: #b2d8fe;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin: 50px auto;
+  text-align: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  animation: fadeSlideUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    will-change: opacity, transform;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0); 
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+/*Task-26*/
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 20px;
+}
+
+.card {
+    padding: 40px;
+    color: white;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.red { background-color: #e74c3c; }
+.blue { background-color: #3498db; }
+.green { background-color: #2ecc71; }
+
+@media (min-width: 600px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .red {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr); 
+        max-width: 1200px;
+        margin: 0 auto; 
+    }
+    .red {
+        grid-column: span 1;
+    }
+}
+/*Task-27*/
+
+.animated-box {
+  width: 200px;
+  height: 100px;
+  background: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 50px auto;
+  border-radius: 12px;
+  will-change: transform, opacity; 
+}
+@keyframes mobilePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animated-box {
+  animation: mobilePulse 2s infinite ease-in-out;
+}
+@media (min-width: 600px) {
+  @keyframes tabletSlide {
+    0% { transform: translateX(-20px); }
+    100% { transform: translateX(20px); }
+  }
+
+  .animated-box {
+    background: #9b59b6;
+    animation: tabletSlide 1.5s infinite alternate ease-in-out;
+  }
+}
+@media (min-width: 1024px) {
+  @keyframes desktopRotate {
+    from { transform: perspective(500px) rotateY(0deg); }
+    to { transform: perspective(500px) rotateY(360deg); }
+  }
+
+  .animated-box {
+    background: #2ecc71;
+    animation: desktopRotate 4s infinite linear;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-box {
+    animation: none; 
+    border: 2px solid currentColor;
+  }
+}
+/*Task-28*/
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #3498db;
+  margin: 50px auto;
+
+}
+@media (min-width: 600px) {
+  .box {
+    animation: fadeIn 1.5s ease-in-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/*Task-29*/
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.menu-toggle {
+  display: none; 
+  flex-direction: column;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 2px 0;
+  transition: 0.4s;
+}
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none; 
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-links.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .active .bar:nth-child(2) { opacity: 0; }
+  .active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+/*Task-30*/
+
+:root {
+  --anim-duration: 0.5s;
+}
+@media (min-width: 1024px) {
+  :root {
+    --anim-duration: 2s;
+  }
+}
+.animated-box {
+  width: 200px;
+  height: 100px;
+  background: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 50px auto;
+  border-radius: 12px;
+  animation: slideIn var(--anim-duration) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-50px); }
+  to { transform: translateX(50px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-box {
+    animation: none;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+    <h3>Task-1</h3>
+    <h3>Continuous CSS Animation</h3>
+  <div class="container">
+    <div class="moving-box"></div>
+  </div><hr>
+  <h3>Task-2</h3>
+  <div class="loading-container">
+    <span class="text-fade">Loading</span>
+    <span class="dots"></span>
+  </div><hr>
+  <h3>Task-3</h3>
+    <div id="targetDiv" class="animated-div">
+    <h2>2026 Load Animation</h2>
+    <p>This div fades and slides using JS to trigger the CSS transition.</p>
+  </div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const target = document.getElementById('targetDiv');
+      setTimeout(() => {
+        target.classList.add('fade-in-up');
+      }, 100);
+    });
+  </script><hr>
+  <h3>Task-4</h3>
+  <button id="triggerBtn">Click to Animate</button>
+
+<div id="targetBox" class="box">
+  I will animate!
+</div>
+<script>
+    const btn = document.getElementById('triggerBtn');
+const box = document.getElementById('targetBox');
+
+btn.addEventListener('click', () => {
+  box.classList.add('animate');
+  box.classList.remove('animate'); 
+  void box.offsetWidth;           
+  box.classList.add('animate');   
+});
+
+</script><hr>
+<h3>Task-5</h3>
+<div class="flip-card" tabindex="0">
+  <div class="flip-card-inner">
+  
+    <div class="flip-card-front">
+      <h2>Front Side</h2>
+    </div>
+       <div class="flip-card-back">
+      <h2>Back Side</h2>
+      <p>Revealed Content</p>
+    </div>
+  </div>
+</div>
+<script>
+    const card = document.querySelector('.flip-card-inner');
+card.addEventListener('click', function() {
+  this.parentElement.classList.toggle('flipped');
+});
+
+</script><hr>
+<h3>Task-6</h3>
+<div class="progress-container">
+  <div id="progressBar" class="progress-bar"></div>
+</div>
+<button onclick="startProgress()">Start Loading</button>
+<script>
+    function startProgress() {
+  const progressBar = document.getElementById('progressBar');
+  progressBar.classList.remove('animate-fill');
+  void progressBar.offsetWidth; 
+  progressBar.classList.add('animate-fill');
+}
+
+</script><hr>
+<h3>Task-7</h3>
+<div class="stage">
+  <div id="ball" class="ball"></div>
+</div>
+<button onclick="toggleBounce()">Start/Stop</button>
+<script>
+    function toggleBounce() {
+  const ball = document.getElementById('ball');
+  ball.classList.toggle('bouncing');
+}
+
+</script><hr>
+<h3>Task-8</h3>
+<div class="loader" role="status" aria-label="Loading..."></div>
+<script>
+    const loader = document.querySelector('.loader');
+
+function toggleLoading(isLoading) {
+  if (isLoading) {
+    loader.style.display = 'block'; 
+  } else {
+    loader.style.display = 'none';
+  }
+}
+
+</script><hr>
+<h3>Task-9</h3>
+<h1 class="color-cycle">Animated Text 2026</h1>
+<script>
+    const statusText = document.getElementById('statusText');
+
+function triggerAlert() {
+  statusText.style.animation = "colorChange 0.5s infinite"; 
+  statusText.textContent = "CRITICAL ALERT";
+  statusText.style.fontWeight = "bold";
+}
+
+</script><hr>
+<h3>Task-10</h3>
+<button id="pulseButton" class="pulse-button">
+  Action Required
+</button>
+<script>
+    const btn = document.getElementById('pulseButton');
+btn.addEventListener('click', () => {
+  btn.style.setProperty('--pulse-display', 'none'); 
+  btn.classList.remove('pulse-active');
+  
+  console.log("Notification acknowledged in 2026.");
+});
+
+</script><hr>
+<h3>Task-11</h3>
+<div class="spinning-box">Hover to Pause</div>
+<script>
+    const box = document.querySelector('.spinning-box');
+box.addEventListener('mouseenter', () => {
+  box.style.animationPlayState = 'paused';
+  console.log("Animation paused by user at: " + new Date().toLocaleTimeString());
+});
+box.mouseleave('mouseleave', () => {
+  box.style.animationPlayState = 'running';
+});
+
+</script><hr>
+<h3>Task-12</h3>
+<div id="rotatingBox" class="box">Rotating...</div>
+
+<button onclick="updateSpeed('2s')">Slow</button>
+<button onclick="updateSpeed('0.5s')">Fast</button>
+<script>
+    function updateSpeed(newSpeed) {
+  document.documentElement.style.setProperty('--speed', newSpeed);
+  
+  console.log(`Speed updated to ${newSpeed} at: ${new Date().toLocaleTimeString()}`);
+}
+
+</script><hr>
+<h3>Task-13</h3>
+<div id="welcome-box" class="hidden-state">
+  <h1>Welcome to 2026!</h1>
+</div>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+  const element = document.getElementById('welcome-box');
+  setTimeout(() => {
+    element.classList.add('animate-once');
+  }, 100);
+});
+
+</script><hr>
+<h3>Task-14</h3>
+<div id="movingBox" class="box">Alternate!</div>
+<button onclick="toggleMotion()">Start/Stop</button>
+<script>
+    function toggleMotion() {
+  const box = document.getElementById('movingBox');
+  box.classList.toggle('moving');
+  const style = window.getComputedStyle(box);
+  console.log("Current Animation Direction: " + style.animationDirection);
+}
+
+</script><hr>
+<h3>Task-15</h3>
+<div id="delayedBox" class="box">
+  I start after 2 seconds
+</div>
+
+<button onclick="restartWithDelay('5s')">Restart with 5s Delay</button>
+<script>
+    function restartWithDelay(newDelay) {
+  const box = document.getElementById('delayedBox');
+  document.documentElement.style.setProperty('--start-delay', newDelay);
+  box.style.animation = 'none';
+  void box.offsetWidth; 
+  box.style.animation = `fadeIn 1s ease-out ${newDelay} forwards`;
+  
+  console.log(`Animation scheduled to start in ${newDelay} at ${new Date().toLocaleTimeString()}`);
+}
+
+</script><hr>
+<h3>Task-16</h3>
+<div id="target" class="box">Animate Me!</div>
+
+<button onclick="triggerAnimation()">Play Animation</button>
+<script>
+    function triggerAnimation() {
+  const element = document.getElementById('target');
+  element.classList.remove('run-animation');
+  void element.offsetWidth;
+  element.classList.add('run-animation');
+  
+  console.log("Animation triggered at: " + new Date().toLocaleTimeString());
+}
+
+</script><hr>
+<h3>Task-17</h3>
+<div class="card" id="hoverCard">
+  <h3>Individual Transforms</h3>
+  <p>Hover me to scale and rotate independently.</p>
+</div>
+<script>
+    const card = document.getElementById('hoverCard');
+
+card.addEventListener('click', () => {
+  if (card.style.rotate === '360deg') {
+    card.style.rotate = '0deg';
+    card.style.scale = '1';
+  } else {
+    card.style.rotate = '360deg';
+    card.style.scale = '1.2';
+  }
+});
+
+</script><hr>
+<h3>Task-18</h3>
+<div class="typing-container">
+  <h1 class="typing-text">Hello, welcome to 2026!</h1>
+</div><hr>
+<h3>Task-19</h3>
+<div class="animated-gradient"></div>
+<hr>
+<h3>Task-20</h3>
+<div id="shakeBox" class="box">Shake Me!</div>
+
+<button onclick="triggerShake()">Trigger Shake</button>
+<script>
+    function triggerShake() {
+  const box = document.getElementById('shakeBox');
+  box.classList.remove('apply-shake');
+  void box.offsetWidth;
+  box.classList.add('apply-shake');
+}
+
+</script><hr>
+<h3>Task-21</h3>
+<div id="targetBox" class="box animated">Animating...</div>
+
+<button onclick="stopAnimation()">Stop</button>
+<button onclick="restartAnimation()">Restart</button>
+<script>
+    const box = document.getElementById('targetBox');
+function stopAnimation() {
+  box.classList.remove('animated');
+}
+function restartAnimation() {
+  box.classList.remove('animated');
+  void box.offsetWidth; 
+  box.classList.add('animated');
+  
+  console.log("Animation restarted at: " + new Date().toLocaleTimeString());
+}
+
+</script><hr>
+<h3>Task-22</h3>
+<div class="progress-track">
+  <div id="progressBar" class="progress-fill"></div>
+</div>
+
+<div class="controls">
+  <button onclick="startFilling()">Start Progress</button>
+  <button onclick="resetBar()">Reset</button>
+</div>
+<script>
+    const progressBar = document.getElementById('progressBar');
+
+function startFilling() {
+  progressBar.classList.remove('animate-fill');
+  void progressBar.offsetWidth;
+  progressBar.classList.add('animate-fill');
+  
+  console.log("Progress started in 2026.");
+}
+
+function resetBar() {
+  progressBar.classList.remove('animate-fill');
+}
+
+</script><hr>
+<h3>Task-23</h3>
+<div class="container">
+  <div class="stagger-item" style="--delay: 0.1s">Item 1</div>
+  <div class="stagger-item" style="--delay: 0.2s">Item 2</div>
+  <div class="stagger-item" style="--delay: 0.3s">Item 3</div>
+  <div class="stagger-item" style="--delay: 0.4s">Item 4</div>
+</div>
+
+<button onclick="restartAnimations()">Replay Animation</button>
+<script>
+const items = document.querySelectorAll('.stagger-item');
+
+items.forEach((item, index) => {
+  item.style.setProperty('--delay', `${index * 0.1}s`);
+});
+function restartAnimations() {
+  items.forEach(item => {
+    item.style.animation = 'none';
+    void item.offsetWidth; 
+    item.style.animation = ''; 
+  });
+}
+
+</script><hr>
+<h3>Task-24</h3>
+<div class="container">
+  <div class="box fill-none">No Fill (Resets)</div>
+  <div class="box fill-forwards">Fill Forwards (Stays)</div>
+</div>
+
+<button onclick="location.reload()">Restart Animation</button>
+<hr>
+<h3>Task-25</h3>
+<div class="animate-box">
+  <h2>Welcome to 2026</h2>
+  <p>This element fades in and slides up smoothly.</p>
+</div>
+<hr>
+<h3>Task-26</h3>
+<header>
+    <h1>Adaptive Layout</h1>
+</header>
+
+<main class="grid-container">
+    <section class="card red">Card 1</section>
+    <section class="card blue">Card 2</section>
+    <section class="card green">Card 3</section>
+</main>
+<hr>
+<h3>Task-27</h3>
+<div class="container">
+  <div class="animated-box">Responsive Animation</div>
+</div><hr>
+<h3>Task-28</h3>
+<div class="box">I only animate on Tablet/Desktop</div>
+<hr>
+<h3>Task-29</h3>
+<nav class="navbar">
+  <div class="logo">Brand2026</div>
+
+  <button class="menu-toggle" id="mobile-menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+  <ul class="nav-links" id="nav-list">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+<script>
+    const menuBtn = document.getElementById('mobile-menu');
+const navLinks = document.getElementById('nav-list');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  menuBtn.classList.toggle('active');
+});
+
+</script><hr>
+<h3>Task-30</h3>
+<div class="container">
+  <div class="animated-box">Responsive Speed</div>
+</div>
+<hr>
+</body>
+</html>
